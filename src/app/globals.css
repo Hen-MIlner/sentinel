@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ----------
+   Colours live in CSS variables so each operating mode can re-theme
+   the whole interface by changing one data attribute on <html>. */
+:root {
+  --ink: #0a0c10;
+  --panel: #11151b;
+  --raised: #171c24;
+  --line: #232b36;
+  --text: #e8edf3;
+  --muted: #8b96a5;
+  --faint: #5b6675;
+  --cyan: #3dd6f5;
+  --blue: #4c8dff;
+  --ok: #3ddc97;
+  --warn: #f5b83d;
+  --bad: #ff6b6b;
+}
+
+html[data-mode="focus"] {
+  --ink: #090b0e;
+  --panel: #0f1318;
+  --raised: #141920;
+}
+
+html[data-mode="night"] {
+  --ink: #06070a;
+  --panel: #0b0d11;
+  --raised: #10131a;
+  --line: #1a2029;
+  --text: #c3cbd6;
+  --muted: #7a8493;
+  --faint: #4d5663;
+  --cyan: #2fa8c2;
+  --blue: #3b6fc4;
+}
+
+html[data-mode="sleep"] {
+  --ink: #000000;
+  --panel: #000000;
+  --raised: #050607;
+  --line: #11141a;
+  --text: #6f7885;
+  --muted: #4a525d;
+  --faint: #343a43;
+  --cyan: #2a8195;
+  --blue: #2f568f;
+}
+
+@theme inline {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-cyan: var(--cyan);
+  --color-blue: var(--blue);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --radius-panel: 6px;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  transition: background-color 400ms ease, color 400ms ease;
+}
+
+/* Hide scrollbars on the swipe pager and panels but keep scrolling. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Put on sliders, text inputs and anything else where a sideways drag
+   must NOT change section. */
+.no-swipe {
+  touch-action: pan-y;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
