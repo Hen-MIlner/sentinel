@@ -77,10 +77,10 @@ function StatusPanel() {
   const { mode } = useMode();
   const db = useDbStatus();
   const dbRow: { value: string; tone: "ok" | "warn" | "bad" | "idle" } = {
-    checking: { value: "Checking", tone: "idle" },
-    connected: { value: "Connected", tone: "ok" },
-    error: { value: "Unreachable", tone: "bad" },
-    unconfigured: { value: "Not configured", tone: "warn" },
+    checking: { value: "Checking", tone: "idle" as const },
+    connected: { value: "Connected", tone: "ok" as const },
+    error: { value: "Unreachable", tone: "bad" as const },
+    unconfigured: { value: "Not configured", tone: "warn" as const },
   }[db];
   const rows: { label: string; value: string; tone: "ok" | "warn" | "bad" | "idle" }[] = [
     { label: "Network", value: online ? "Online" : "Offline", tone: online ? "ok" : "bad" },
