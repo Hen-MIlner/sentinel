@@ -1,51 +1,48 @@
 @import "tailwindcss";
 
-/* ---------- Design tokens ----------
-   Colours live in CSS variables so each operating mode can re-theme
-   the whole interface by changing one data attribute on <html>. */
 :root {
-  --ink: #0a0c10;
-  --panel: #11151b;
-  --raised: #171c24;
-  --line: #232b36;
-  --text: #e8edf3;
-  --muted: #8b96a5;
-  --faint: #5b6675;
-  --cyan: #3dd6f5;
-  --blue: #4c8dff;
-  --ok: #3ddc97;
-  --warn: #f5b83d;
-  --bad: #ff6b6b;
+  --ink: #080b11;
+  --panel: #101722;
+  --raised: #172231;
+  --line: #263344;
+  --text: #edf4fb;
+  --muted: #91a0b2;
+  --faint: #596a7e;
+  --cyan: #58d9f5;
+  --blue: #6599ff;
+  --ok: #4cdda1;
+  --warn: #f5c36b;
+  --bad: #ff7777;
 }
 
 html[data-mode="focus"] {
-  --ink: #090b0e;
-  --panel: #0f1318;
-  --raised: #141920;
+  --ink: #080b10;
+  --panel: #0e151e;
+  --raised: #15202d;
 }
 
 html[data-mode="night"] {
-  --ink: #06070a;
-  --panel: #0b0d11;
-  --raised: #10131a;
-  --line: #1a2029;
-  --text: #c3cbd6;
-  --muted: #7a8493;
-  --faint: #4d5663;
-  --cyan: #2fa8c2;
-  --blue: #3b6fc4;
+  --ink: #05070b;
+  --panel: #0b1018;
+  --raised: #111a26;
+  --line: #1b2938;
+  --text: #d2dce8;
+  --muted: #8492a4;
+  --faint: #4c5b6d;
+  --cyan: #43b8d2;
+  --blue: #4c7ed0;
 }
 
 html[data-mode="sleep"] {
   --ink: #000000;
-  --panel: #000000;
-  --raised: #050607;
-  --line: #11141a;
-  --text: #6f7885;
-  --muted: #4a525d;
-  --faint: #343a43;
-  --cyan: #2a8195;
-  --blue: #2f568f;
+  --panel: #030507;
+  --raised: #080c11;
+  --line: #111923;
+  --text: #7d8998;
+  --muted: #566273;
+  --faint: #394555;
+  --cyan: #287e92;
+  --blue: #345b96;
 }
 
 @theme inline {
@@ -63,12 +60,12 @@ html[data-mode="sleep"] {
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-bad: var(--bad);
-  --radius-panel: 6px;
+  --radius-panel: 12px;
 }
 
 html,
 body {
-  height: 100%;
+  min-height: 100%;
   background: var(--ink);
   color: var(--text);
   font-family: var(--font-sans);
@@ -78,7 +75,21 @@ body {
   transition: background-color 400ms ease, color 400ms ease;
 }
 
-/* Hide scrollbars on the swipe pager and panels but keep scrolling. */
+body {
+  background-image: radial-gradient(ellipse at 50% -20%, rgba(58, 111, 154, 0.12), transparent 48%);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }
@@ -86,19 +97,69 @@ body {
   display: none;
 }
 
-/* Put on sliders, text inputs and anything else where a sideways drag
-   must NOT change section. */
 .no-swipe {
   touch-action: pan-y;
 }
 
 :focus-visible {
   outline: 2px solid var(--cyan);
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+.rounded-panel {
+  border-radius: 16px;
+}
+
+.sentinel-dashboard {
+  animation: dashboard-enter 450ms ease both;
+}
+
+.sentinel-dashboard section:not(.sentinel-hero) {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.sentinel-hero {
+  min-height: 290px;
+  background:
+    linear-gradient(120deg, rgba(18, 39, 57, 0.97), rgba(13, 22, 34, 0.96) 55%, rgba(16, 27, 43, 0.98));
+  box-shadow: 0 22px 65px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.hero-orb {
+  position: absolute;
+  z-index: -1;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+.hero-orb-one {
+  top: -170px;
+  right: 8%;
+  width: 390px;
+  height: 390px;
+  background: radial-gradient(circle, rgba(50, 190, 225, 0.17), transparent 68%);
+}
+
+.hero-orb-two {
+  right: 24%;
+  bottom: -260px;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(71, 117, 221, 0.13), transparent 68%);
+}
+
+@keyframes dashboard-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .sentinel-hero { min-height: 255px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
