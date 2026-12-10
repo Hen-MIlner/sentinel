@@ -28,3 +28,4 @@ export function BottomNav({ index, onSelect }: { index: number; onSelect: (i: nu
       </ul>
     </nav>
   );
+}
