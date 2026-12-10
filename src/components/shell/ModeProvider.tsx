@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import { supabaseConfigured } from "@/lib/supabase/config";
 import {
   ALL_WIDGETS,
   DEFAULT_PREFS,
@@ -26,8 +28,9 @@ const ModeContext = createContext<ModeContextValue | null>(null);
 export function ModeProvider({ children }: { children: React.ReactNode }) {
   const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
   const [loaded, setLoaded] = useState(false);
+  const [dbReady, setDbReady] = useState(false);
 
-  // Stage 1 stores preferences on this device. They move to the database once login exists.
+  // Instant start from this device's copy, then the saved account settings take over.
   useEffect(() => {
     try {
       setPrefs(parsePrefs(window.localStorage.getItem(PREFS_KEY)));
@@ -35,6 +38,23 @@ export function ModeProvider({ children }: { children: React.ReactNode }) {
       /* storage unavailable: keep defaults */
     }
     setLoaded(true);
+
+    if (!supabaseConfigured) return;
+    let cancelled = false;
+    void (async () => {
+      const { data, error } = await createClient()
+        .from("user_preferences")
+        .select("mode, custom_widgets")
+        .maybeSingle();
+      if (cancelled || error) return;
+      if (data) {
+        setPrefs(parsePrefs(JSON.stringify({ mode: data.mode, customWidgets: data.custom_widgets })));
+      }
+      setDbReady(true);
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -45,6 +65,18 @@ export function ModeProvider({ children }: { children: React.ReactNode }) {
       /* ignore */
     }
   }, [prefs, loaded]);
+
+  // Save to the account (only after the saved copy has loaded, so a fresh device can't overwrite it).
+  useEffect(() => {
+    if (!dbReady) return;
+    const id = window.setTimeout(() => {
+      void createClient()
+        .from("user_preferences")
+        .update({ mode: prefs.mode, custom_widgets: prefs.customWidgets })
+        .not("user_id", "is", null);
+    }, 600);
+    return () => window.clearTimeout(id);
+  }, [prefs, dbReady]);
 
   useEffect(() => {
     document.documentElement.dataset.mode = prefs.mode;

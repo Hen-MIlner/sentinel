@@ -4,6 +4,8 @@ import { ALL_WIDGETS, MODES, MODE_ORDER } from "@/lib/modes";
 import { Panel } from "@/components/ui/Panel";
 import { useMode } from "@/components/shell/ModeProvider";
 import { useWakeLock } from "@/components/shell/hooks";
+import { createClient } from "@/lib/supabase/client";
+import { supabaseConfigured } from "@/lib/supabase/config";
 
 export function SettingsSection() {
   const { mode, setMode, customWidgets, toggleCustomWidget } = useMode();
@@ -74,9 +76,24 @@ export function SettingsSection() {
         </label>
         {wake.error ? <p className="mt-2 text-sm text-bad">{wake.error}</p> : null}
         <p className="mt-3 text-sm text-muted">
-          Mode and widget choices are saved on this device. They will sync across devices after login is added.
+          Mode and widget choices are saved to your account and shared across your devices.
         </p>
       </Panel>
+
+      {supabaseConfigured && (
+        <Panel title="Account">
+          <button
+            type="button"
+            onClick={async () => {
+              await createClient().auth.signOut();
+              window.location.assign("/login");
+            }}
+            className="h-14 rounded-panel border border-line px-6 text-[16px] text-fg active:bg-raised"
+          >
+            Sign out
+          </button>
+        </Panel>
+      )}
     </div>
   );
 }

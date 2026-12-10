@@ -3,7 +3,7 @@
 import { MODES } from "@/lib/modes";
 import { EmptyState, Panel, StatusDot } from "@/components/ui/Panel";
 import { useMode } from "@/components/shell/ModeProvider";
-import { useNow, useOnline, useStandalone } from "@/components/shell/hooks";
+import { useDbStatus, useNow, useOnline, useStandalone } from "@/components/shell/hooks";
 
 function greeting(h: number): string {
   if (h < 5) return "Still up";
@@ -46,11 +46,18 @@ function StatusPanel() {
   const online = useOnline();
   const standalone = useStandalone();
   const { mode } = useMode();
+  const db = useDbStatus();
+  const dbRow: { value: string; tone: "ok" | "warn" | "bad" | "idle" } = {
+    checking: { value: "Checking…", tone: "idle" as const },
+    connected: { value: "Connected", tone: "ok" as const },
+    error: { value: "Unreachable", tone: "bad" as const },
+    unconfigured: { value: "Not configured", tone: "warn" as const },
+  }[db];
   const rows: { label: string; value: string; tone: "ok" | "warn" | "bad" | "idle" }[] = [
     { label: "Connection", value: online ? "Online" : "Offline", tone: online ? "ok" : "bad" },
     { label: "Display", value: standalone ? "Installed app" : "Browser tab", tone: standalone ? "ok" : "idle" },
     { label: "Operating mode", value: MODES[mode].label, tone: "ok" },
-    { label: "Database", value: "Not connected yet", tone: "idle" },
+    { label: "Database", ...dbRow },
     { label: "AI assistant", value: "Not connected yet", tone: "idle" },
   ];
   return (

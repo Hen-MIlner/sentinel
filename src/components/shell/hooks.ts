@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import { supabaseConfigured } from "@/lib/supabase/config";
 
 /** Current time, ticking each second. null until mounted (avoids hydration mismatch). */
 export function useNow(): Date | null {
@@ -89,4 +91,25 @@ export function useWakeLock() {
   }, [active]);
 
   return { supported, active, error, held: lock !== null, setActive };
+}
+
+export type DbStatus = "checking" | "connected" | "error" | "unconfigured";
+
+/** Asks the database a trivial question as the signed-in user, so the status is real. */
+export function useDbStatus(): DbStatus {
+  const [status, setStatus] = useState<DbStatus>(supabaseConfigured ? "checking" : "unconfigured");
+  useEffect(() => {
+    if (!supabaseConfigured) return;
+    let cancelled = false;
+    void createClient()
+      .from("profiles")
+      .select("id", { head: true, count: "exact" })
+      .then(({ error }) => {
+        if (!cancelled) setStatus(error ? "error" : "connected");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  return status;
 }
