@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { SECTIONS } from "@/lib/sections";
 import { Dashboard } from "@/components/sections/Dashboard";
-import { Tasks, Goals, Calendar, AlarmCentre } from "@/components/sections/Pending";
+import { Calendar, AlarmCentre } from "@/components/sections/Pending";
+import { TasksSection } from "@/components/sections/TasksSection";
+import { GoalsSection } from "@/components/sections/GoalsSection";
 import { SettingsSection } from "@/components/sections/SettingsSection";
 import { BottomNav } from "./BottomNav";
 import { ModeProvider, useMode } from "./ModeProvider";
@@ -44,8 +46,8 @@ function Shell() {
         <Pager index={index} onIndexChange={go}>
           {[
             <Dashboard key="dashboard" />,
-            <Tasks key="tasks" />,
-            <Goals key="goals" />,
+            <TasksSection key="tasks" />,
+            <GoalsSection key="goals" />,
             <Calendar key="calendar" />,
             <AlarmCentre key="alarms" />,
             <SettingsSection key="settings" />,

@@ -17,6 +17,7 @@ import {
 import { MODES } from "@/lib/modes";
 import { EmptyState, Panel, StatusDot } from "@/components/ui/Panel";
 import { useMode } from "@/components/shell/ModeProvider";
+import { GoalsWidget, TasksWidget } from "@/components/sections/DashboardWidgets";
 import { useDbStatus, useNow, useOnline, useStandalone } from "@/components/shell/hooks";
 
 function greeting(hour: number): string {
@@ -150,24 +151,12 @@ export function Dashboard() {
     ),
     isVisible("tasks") && (
       <Panel key="tasks" title="Today's priorities" aside={<ListTodo size={15} className="text-muted" />}>
-        <div className="flex items-start gap-3 py-1">
-          <div className="rounded-xl bg-blue/10 p-2.5 text-blue"><CheckCircle2 size={18} /></div>
-          <div className="min-w-0">
-            <p className="text-sm font-medium text-fg">Ready when you are</p>
-            <p className="mt-1 text-xs leading-relaxed text-muted">Tasks will show here when task management is connected.</p>
-          </div>
-        </div>
+        <TasksWidget />
       </Panel>
     ),
     isVisible("goals") && (
       <Panel key="goals" title="Goals in motion" aside={<Target size={15} className="text-muted" />}>
-        <div className="flex items-start gap-3 py-1">
-          <div className="rounded-xl bg-emerald-400/10 p-2.5 text-emerald-300"><Zap size={18} /></div>
-          <div className="min-w-0">
-            <p className="text-sm font-medium text-fg">Make progress visible</p>
-            <p className="mt-1 text-xs leading-relaxed text-muted">Your active goals and progress will appear here.</p>
-          </div>
-        </div>
+        <GoalsWidget />
       </Panel>
     ),
     isVisible("status") && <StatusPanel key="status" />,
