@@ -1,5 +1,6 @@
 "use client";
 
+import { dayHeading, isUpcoming, timeLabel, useEvents } from "@/lib/data/events";
 import { goalPercent, useGoals } from "@/lib/data/goals";
 import { dueLabel, useTasks } from "@/lib/data/tasks";
 
@@ -57,6 +58,29 @@ export function GoalsWidget() {
           </li>
         );
       })}
+    </ul>
+  );
+}
+
+export function EventsWidget() {
+  const { events, loading, error } = useEvents();
+  const next = events.filter(isUpcoming).slice(0, 4);
+
+  if (loading) return <p className="py-1 text-sm text-muted">Loading…</p>;
+  if (error) return <p className="py-1 text-sm text-bad">{error}</p>;
+  if (next.length === 0) {
+    return <p className="py-1 text-sm text-muted">Nothing coming up. Add events in the Calendar section.</p>;
+  }
+  return (
+    <ul className="divide-y divide-line/80">
+      {next.map((e) => (
+        <li key={e.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
+          <span className="min-w-0 truncate text-fg">{e.title}</span>
+          <span className="shrink-0 text-right text-muted">
+            {dayHeading(e.starts_at)} · {timeLabel(e).split(" – ")[0]}
+          </span>
+        </li>
+      ))}
     </ul>
   );
 }

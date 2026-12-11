@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { SECTIONS } from "@/lib/sections";
 import { Dashboard } from "@/components/sections/Dashboard";
-import { Calendar, AlarmCentre } from "@/components/sections/Pending";
+import { AlarmCentre } from "@/components/sections/Pending";
+import { CalendarSection } from "@/components/sections/CalendarSection";
 import { TasksSection } from "@/components/sections/TasksSection";
 import { GoalsSection } from "@/components/sections/GoalsSection";
 import { SettingsSection } from "@/components/sections/SettingsSection";
@@ -48,7 +49,7 @@ function Shell() {
             <Dashboard key="dashboard" />,
             <TasksSection key="tasks" />,
             <GoalsSection key="goals" />,
-            <Calendar key="calendar" />,
+            <CalendarSection key="calendar" />,
             <AlarmCentre key="alarms" />,
             <SettingsSection key="settings" />,
           ]}

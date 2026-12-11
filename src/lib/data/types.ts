@@ -19,3 +19,13 @@ export type Goal = {
   status: "active" | "done" | "dropped";
   created_at: string;
 };
+
+export type CalendarEvent = {
+  id: string;
+  title: string;
+  location: string | null;
+  starts_at: string;
+  ends_at: string | null;
+  all_day: boolean;
+  created_at: string;
+};

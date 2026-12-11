@@ -17,7 +17,7 @@ import {
 import { MODES } from "@/lib/modes";
 import { EmptyState, Panel, StatusDot } from "@/components/ui/Panel";
 import { useMode } from "@/components/shell/ModeProvider";
-import { GoalsWidget, TasksWidget } from "@/components/sections/DashboardWidgets";
+import { EventsWidget, GoalsWidget, TasksWidget } from "@/components/sections/DashboardWidgets";
 import { useDbStatus, useNow, useOnline, useStandalone } from "@/components/shell/hooks";
 
 function greeting(hour: number): string {
@@ -140,13 +140,7 @@ export function Dashboard() {
   const right = [
     isVisible("events") && (
       <Panel key="events" title="Coming up" aside={<span className="font-mono text-xs">{shortDate}</span>}>
-        <div className="flex items-start gap-3 py-1">
-          <div className="rounded-xl bg-cyan/10 p-2.5 text-cyan"><CalendarDays size={18} /></div>
-          <div className="min-w-0">
-            <p className="text-sm font-medium text-fg">Your schedule, at a glance</p>
-            <p className="mt-1 text-xs leading-relaxed text-muted">Calendar events will appear here once your calendar is connected.</p>
-          </div>
-        </div>
+        <EventsWidget />
       </Panel>
     ),
     isVisible("tasks") && (

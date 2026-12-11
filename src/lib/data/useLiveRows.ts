@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { supabaseConfigured } from "@/lib/supabase/config";
 
-type Table = "tasks" | "goals";
+type Table = "tasks" | "goals" | "events";
 
 /**
  * Loads a table's rows (Row Level Security limits them to the signed-in user)
