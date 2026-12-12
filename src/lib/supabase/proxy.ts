@@ -29,6 +29,10 @@ export async function updateSession(request: NextRequest) {
 
   const onLoginPage = request.nextUrl.pathname === "/login";
 
+  if (!user && request.nextUrl.pathname.startsWith("/api/")) {
+    return NextResponse.json({ error: "Not signed in." }, { status: 401 });
+  }
+
   if (!user && !onLoginPage) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
