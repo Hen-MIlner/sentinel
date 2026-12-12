@@ -113,3 +113,26 @@ export function useDbStatus(): DbStatus {
   }, []);
   return status;
 }
+
+export type AiStatus = "checking" | "ready" | "not-set-up" | "error";
+
+/** Asks the server whether the AI key is configured (the key itself never reaches the browser). */
+export function useAiStatus(): AiStatus {
+  const [status, setStatus] = useState<AiStatus>(supabaseConfigured ? "checking" : "not-set-up");
+  useEffect(() => {
+    if (!supabaseConfigured) return;
+    let cancelled = false;
+    fetch("/api/ai/status")
+      .then((r) => (r.ok ? (r.json() as Promise<{ configured: boolean }>) : Promise.reject(new Error("status"))))
+      .then((d) => {
+        if (!cancelled) setStatus(d.configured ? "ready" : "not-set-up");
+      })
+      .catch(() => {
+        if (!cancelled) setStatus("error");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  return status;
+}

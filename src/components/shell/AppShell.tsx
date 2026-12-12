@@ -8,6 +8,7 @@ import { CalendarSection } from "@/components/sections/CalendarSection";
 import { TasksSection } from "@/components/sections/TasksSection";
 import { GoalsSection } from "@/components/sections/GoalsSection";
 import { SettingsSection } from "@/components/sections/SettingsSection";
+import { AssistantLauncher } from "@/components/assistant/AssistantLauncher";
 import { BottomNav } from "./BottomNav";
 import { ModeProvider, useMode } from "./ModeProvider";
 import { Pager } from "./Pager";
@@ -56,6 +57,7 @@ function Shell() {
         </Pager>
       </main>
       <BottomNav index={index} onSelect={go} />
+      <AssistantLauncher />
     </div>
   );
 }
