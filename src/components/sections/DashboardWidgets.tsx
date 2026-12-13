@@ -1,6 +1,8 @@
 "use client";
 
 import { dayHeading, isUpcoming, timeLabel, useEvents } from "@/lib/data/events";
+import { formatClock, hhmm, nextAlarm, repeatLabel, untilLabel, useAlarms } from "@/lib/data/alarms";
+import { useNow } from "@/components/shell/hooks";
 import { goalPercent, useGoals } from "@/lib/data/goals";
 import { dueLabel, useTasks } from "@/lib/data/tasks";
 
@@ -82,5 +84,22 @@ export function EventsWidget() {
         </li>
       ))}
     </ul>
+  );
+}
+
+export function NextAlarmWidget() {
+  const { alarms, loading, error } = useAlarms();
+  const now = useNow();
+  if (loading) return <p className="py-1 text-sm text-muted">Loading…</p>;
+  if (error) return <p className="py-1 text-sm text-bad">{error}</p>;
+  const next = now ? nextAlarm(alarms, now) : null;
+  if (!next) return <p className="py-1 text-sm text-muted">No alarm is switched on. Add one in the Alarms section.</p>;
+  return (
+    <div>
+      <p className="font-mono text-4xl font-light tabular-nums text-fg">{formatClock(hhmm(next.alarm))}</p>
+      <p className="mt-1 text-sm text-muted">
+        {next.alarm.label} · {repeatLabel(next.alarm.repeat_days)} · {untilLabel(next.at, now ?? new Date())}
+      </p>
+    </div>
   );
 }

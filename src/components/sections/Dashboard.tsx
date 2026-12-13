@@ -17,7 +17,7 @@ import {
 import { MODES } from "@/lib/modes";
 import { EmptyState, Panel, StatusDot } from "@/components/ui/Panel";
 import { useMode } from "@/components/shell/ModeProvider";
-import { EventsWidget, GoalsWidget, TasksWidget } from "@/components/sections/DashboardWidgets";
+import { EventsWidget, GoalsWidget, NextAlarmWidget, TasksWidget } from "@/components/sections/DashboardWidgets";
 import { useAiStatus, useDbStatus, useNow, useOnline, useStandalone } from "@/components/shell/hooks";
 
 function greeting(hour: number): string {
@@ -139,7 +139,7 @@ export function Dashboard() {
     isVisible("clock") && <ClockPanel key="clock" big={bigClock} />,
     isVisible("alarm") && (
       <Panel key="alarm" title="Next alarm" aside={<Clock3 size={14} className="text-muted" />}>
-        <EmptyState title="No alarm scheduled" detail="Your next alarm will appear here when Alarm Centre is connected." />
+        <NextAlarmWidget />
       </Panel>
     ),
   ].filter(Boolean);

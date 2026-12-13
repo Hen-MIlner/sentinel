@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { SECTIONS } from "@/lib/sections";
 import { Dashboard } from "@/components/sections/Dashboard";
-import { AlarmCentre } from "@/components/sections/Pending";
+import { AlarmSection } from "@/components/sections/AlarmSection";
 import { CalendarSection } from "@/components/sections/CalendarSection";
 import { TasksSection } from "@/components/sections/TasksSection";
 import { GoalsSection } from "@/components/sections/GoalsSection";
 import { SettingsSection } from "@/components/sections/SettingsSection";
 import { AssistantLauncher } from "@/components/assistant/AssistantLauncher";
+import { AlarmRinger } from "./AlarmRinger";
 import { BottomNav } from "./BottomNav";
 import { ModeProvider, useMode } from "./ModeProvider";
 import { Pager } from "./Pager";
@@ -39,7 +40,14 @@ function Shell() {
     if (id) window.history.replaceState(null, "", `#${id}`);
   }, []);
 
-  if (mode === "sleep") return <SleepScreen />;
+  if (mode === "sleep") {
+    return (
+      <>
+        <SleepScreen />
+        <AlarmRinger />
+      </>
+    );
+  }
 
   return (
     <div className="flex h-full flex-col">
@@ -51,13 +59,14 @@ function Shell() {
             <TasksSection key="tasks" />,
             <GoalsSection key="goals" />,
             <CalendarSection key="calendar" />,
-            <AlarmCentre key="alarms" />,
+            <AlarmSection key="alarms" />,
             <SettingsSection key="settings" />,
           ]}
         </Pager>
       </main>
       <BottomNav index={index} onSelect={go} />
       <AssistantLauncher />
+      <AlarmRinger />
     </div>
   );
 }

@@ -29,3 +29,13 @@ export type CalendarEvent = {
   all_day: boolean;
   created_at: string;
 };
+
+export type Alarm = {
+  id: string;
+  label: string;
+  time_of_day: string; // "HH:MM:SS"
+  repeat_days: number[]; // 0 = Sunday ... 6 = Saturday; empty = once
+  enabled: boolean;
+  snooze_minutes: number;
+  created_at: string;
+};
