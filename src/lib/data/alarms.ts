@@ -117,8 +117,11 @@ export function useAlarms() {
   return { alarms: sorted, loading, error, add, setEnabled, remove };
 }
 
-/** Link that runs the "SENTINEL Alarm" Apple Shortcut with this alarm's details. */
-export function shortcutUrl(a: Alarm): string {
-  const payload = JSON.stringify({ time: hhmm(a), label: a.label, days: a.repeat_days, snooze: a.snooze_minutes });
-  return `shortcuts://run-shortcut?name=${encodeURIComponent("SENTINEL Alarm")}&input=text&text=${encodeURIComponent(payload)}`;
+/**
+ * Android: asks the Clock app to create this alarm (a one-off at this time).
+ * Repeat days cannot be passed this way, so they are set in the Clock app.
+ */
+export function clockUrl(a: Alarm): string {
+  const [h, m] = hhmm(a).split(":").map(Number);
+  return `intent:#Intent;action=android.intent.action.SET_ALARM;i.android.intent.extra.alarm.HOUR=${h ?? 0};i.android.intent.extra.alarm.MINUTES=${m ?? 0};S.android.intent.extra.alarm.MESSAGE=${encodeURIComponent(a.label)};end`;
 }

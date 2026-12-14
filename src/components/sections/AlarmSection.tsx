@@ -11,7 +11,7 @@ import {
   hhmm,
   nextAlarm,
   repeatLabel,
-  shortcutUrl,
+  clockUrl,
   untilLabel,
   useAlarms,
 } from "@/lib/data/alarms";
@@ -58,7 +58,7 @@ export function AlarmSection() {
         )}
         <p className="mt-4 text-sm leading-relaxed text-muted">
           SENTINEL alarms only ring while this page is open and the screen is awake. For an alarm that has to wake you,
-          use <span className="text-fg">Add to Clock</span> on an alarm below, which creates a real alarm in the iPad Clock app.
+          use <span className="text-fg">Open in Clock</span> on an alarm below, which asks your tablet's Clock app to create it.
         </p>
       </Panel>
 
@@ -186,10 +186,10 @@ export function AlarmSection() {
                 </div>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <a
-                    href={shortcutUrl(a)}
+                    href={clockUrl(a)}
                     className="flex h-11 items-center rounded-panel border border-line px-4 text-[15px] text-cyan active:bg-raised"
                   >
-                    Add to Clock
+                    Open in Clock
                   </a>
                   {confirmId === a.id ? (
                     <>
@@ -224,28 +224,18 @@ export function AlarmSection() {
         )}
       </Panel>
 
-      <Panel title="Set up Add to Clock (one time)">
-        <details>
-          <summary className="min-h-11 cursor-pointer py-2 text-[15px] text-cyan">Show the steps</summary>
-          <div className="space-y-3 pb-1 pt-2 text-sm leading-relaxed text-muted">
-            <p>
-              A website can't create alarms in the Clock app, but an Apple Shortcut can. The button above hands your alarm
-              to a Shortcut named exactly <span className="text-fg">SENTINEL Alarm</span>.
-            </p>
-            <ol className="list-decimal space-y-2 pl-5">
-              <li>Open the Shortcuts app on the iPad and tap + to make a new shortcut. Name it SENTINEL Alarm.</li>
-              <li>Add the action "Get Dictionary from Input" (the input is text containing the alarm's time, label, days and snooze).</li>
-              <li>Add "Get Dictionary Value" for the key time, then another for label.</li>
-              <li>Add the Clock action "Create Alarm" and set its time and label from those values. If you don't see Create Alarm, your iPadOS may be too old for it.</li>
-              <li>Back here, tap Add to Clock. iPadOS asks permission the first time.</li>
-            </ol>
-            <p>
-              Repeat days are sent in the same input as a list of numbers (0 = Sunday). Whether the Create Alarm action can
-              take repeat days depends on your iPadOS version, so check the action's options. If it can't, set repeats once in
-              the Clock app.
-            </p>
-          </div>
-        </details>
+      <Panel title="If Open in Clock doesn't work">
+        <div className="space-y-3 text-sm leading-relaxed text-muted">
+          <p>
+            A website can't set alarms itself. The Open in Clock button asks Android to create one in your Clock app. That
+            works on many tablets, but it depends on your Clock app, and I can't promise it on every Samsung.
+          </p>
+          <p>
+            Repeat days can't be sent this way, so a repeating alarm opens as a single one and you set the days in the Clock
+            app. If nothing happens when you tap it, create the alarm in the Clock app yourself using the time and days
+            shown on the alarm here.
+          </p>
+        </div>
       </Panel>
     </div>
   );
