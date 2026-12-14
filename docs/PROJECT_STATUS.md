@@ -1,6 +1,6 @@
 # SENTINEL: project status
 
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 ## Current stage
 Stage 1 of the build: foundation and app shell.
@@ -33,3 +33,14 @@ See `.env.example`. Real keys go in Vercel environment variables only, never in 
 ## Decisions
 - AI provider: DeepSeek via an OpenAI-compatible client behind a single provider file
 - Repo stays public until the project is finished; no secrets are ever committed
+
+## Training module (December 2026)
+
+- Added a Training section to the swipe pager and bottom navigation.
+- Training sessions are stored in Supabase `training_sessions` with per-user Row Level Security.
+- The Training page supports planned/completed/skipped sessions, session type, date and notes.
+- The assistant receives the latest training records plus the next 7 days of calendar events as review context.
+- Training page buttons can open the assistant with a pre-filled session review prompt.
+- Added a portrait-friendly PWA orientation (`any`) for phone and tablet use.
+
+Setup: the connected Supabase project already has the `training_sessions` table, authenticated-user RLS policies, grants and Realtime publication. No new environment variables are required.

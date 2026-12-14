@@ -14,7 +14,7 @@ function timeOf(iso: string): string {
   return new Date(iso).toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit" });
 }
 
-export function ChatSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function ChatSheet({ open, onClose, initialPrompt = "" }: { open: boolean; onClose: () => void; initialPrompt?: string }) {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
@@ -23,6 +23,10 @@ export function ChatSheet({ open, onClose }: { open: boolean; onClose: () => voi
   const [loaded, setLoaded] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (open && initialPrompt) setDraft(initialPrompt);
+  }, [open, initialPrompt]);
 
   // Reopen the last conversation from the account.
   useEffect(() => {

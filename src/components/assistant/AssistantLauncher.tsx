@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MessageSquare } from "lucide-react";
 import { supabaseConfigured } from "@/lib/supabase/config";
 import { ChatSheet } from "./ChatSheet";
@@ -8,6 +8,15 @@ import { ChatSheet } from "./ChatSheet";
 /** Floating button that opens the assistant. Hidden when sign-in isn't configured. */
 export function AssistantLauncher() {
   const [open, setOpen] = useState(false);
+  const [initialPrompt, setInitialPrompt] = useState("");
+  useEffect(() => {
+    const onAsk = (event: Event) => {
+      const prompt = (event as CustomEvent<{ prompt?: string }>).detail?.prompt;
+      if (prompt) { setInitialPrompt(prompt); setOpen(true); }
+    };
+    window.addEventListener("sentinel:ask", onAsk);
+    return () => window.removeEventListener("sentinel:ask", onAsk);
+  }, []);
   if (!supabaseConfigured) return null;
   return (
     <>
@@ -20,7 +29,7 @@ export function AssistantLauncher() {
         <MessageSquare size={20} />
         Ask
       </button>
-      <ChatSheet open={open} onClose={() => setOpen(false)} />
+      <ChatSheet open={open} initialPrompt={initialPrompt} onClose={() => { setOpen(false); setInitialPrompt(""); }} />
     </>
   );
 }

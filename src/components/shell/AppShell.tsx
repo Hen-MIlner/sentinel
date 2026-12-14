@@ -8,6 +8,7 @@ import { CalendarSection } from "@/components/sections/CalendarSection";
 import { TasksSection } from "@/components/sections/TasksSection";
 import { GoalsSection } from "@/components/sections/GoalsSection";
 import { SettingsSection } from "@/components/sections/SettingsSection";
+import { TrainingSection } from "@/components/sections/TrainingSection";
 import { AssistantLauncher } from "@/components/assistant/AssistantLauncher";
 import { AlarmRinger } from "./AlarmRinger";
 import { BottomNav } from "./BottomNav";
@@ -60,6 +61,7 @@ function Shell() {
             <GoalsSection key="goals" />,
             <CalendarSection key="calendar" />,
             <AlarmSection key="alarms" />,
+            <TrainingSection key="training" />,
             <SettingsSection key="settings" />,
           ]}
         </Pager>
