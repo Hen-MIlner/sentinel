@@ -3,13 +3,20 @@
 import { ALL_WIDGETS, MODES, MODE_ORDER } from "@/lib/modes";
 import { Panel } from "@/components/ui/Panel";
 import { useMode } from "@/components/shell/ModeProvider";
-import { useWakeLock } from "@/components/shell/hooks";
+import { useWakeLock, useAiStatus } from "@/components/shell/hooks";
 import { createClient } from "@/lib/supabase/client";
 import { supabaseConfigured } from "@/lib/supabase/config";
 
 export function SettingsSection() {
   const { mode, setMode, customWidgets, toggleCustomWidget } = useMode();
   const wake = useWakeLock();
+  const aiStatus = useAiStatus();
+
+  const aiLabel =
+    aiStatus === "ready" ? "DeepSeek is configured" :
+    aiStatus === "not-set-up" ? "DeepSeek API key is missing" :
+    aiStatus === "error" ? "Could not check AI configuration" :
+    "Checking AI configuration";
 
   return (
     <div className="mx-auto grid max-w-3xl gap-4 p-4">
@@ -78,6 +85,29 @@ export function SettingsSection() {
         <p className="mt-3 text-sm text-muted">
           Mode and widget choices are saved to your account and shared across your devices.
         </p>
+      </Panel>
+
+      <Panel title="AI assistant">
+        <p className={`text-sm font-medium ${aiStatus === "ready" ? "text-ok" : aiStatus === "not-set-up" ? "text-warn" : "text-muted"}`} role="status">
+          {aiLabel}
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          SENTINEL uses DeepSeek on the server. Add the secret as <code className="rounded bg-raised px-1.5 py-0.5 text-fg">DEEPSEEK_API_KEY</code> in Vercel. Do not put the key in browser code, GitHub, or this chat.
+        </p>
+        <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm text-muted">
+          <li>Open the Vercel environment variables page.</li>
+          <li>Add <code className="text-fg">DEEPSEEK_API_KEY</code> and paste your key into the Value field there.</li>
+          <li>Choose Sensitive and select Production, Preview and Development.</li>
+          <li>Save the variable, then redeploy the latest production deployment.</li>
+        </ol>
+        <a
+          href="https://vercel.com/hen-milners-projects/sentinel/settings/environment-variables"
+          target="_blank"
+          rel="noreferrer"
+          className="mt-4 inline-flex min-h-11 items-center rounded-panel border border-cyan/30 px-4 text-sm font-medium text-cyan hover:bg-cyan/10"
+        >
+          Open Vercel environment variables
+        </a>
       </Panel>
 
       {supabaseConfigured && (

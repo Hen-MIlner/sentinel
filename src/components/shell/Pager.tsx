@@ -4,8 +4,7 @@ import { useCallback, useEffect, useRef } from "react";
 
 /**
  * Horizontal swipe pager built on native CSS scroll-snap.
- * The browser decides whether a drag is a sideways swipe or a vertical scroll,
- * so scrolling a panel never changes section by accident.
+ * Inactive pages are inert so invisible panels cannot intercept interaction.
  */
 export function Pager({
   index,
@@ -27,7 +26,6 @@ export function Pager({
     return Math.round(el.scrollLeft / el.clientWidth);
   }, []);
 
-  // Move when the bottom bar (or keyboard, or URL hash) changes the index.
   useEffect(() => {
     const el = ref.current;
     if (!el || currentIndex() === index) return;
@@ -38,7 +36,6 @@ export function Pager({
     el.scrollTo({ left: index * el.clientWidth, behavior: reduce ? "auto" : "smooth" });
   }, [index, currentIndex]);
 
-  // Keep the active page aligned if the window is resized or rotated.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -49,7 +46,6 @@ export function Pager({
     return () => ro.disconnect();
   }, [index]);
 
-  // Arrow keys on desktop, but never while typing.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
@@ -82,7 +78,8 @@ export function Pager({
           key={i}
           role="tabpanel"
           aria-hidden={i !== index}
-          className="no-scrollbar h-full w-full shrink-0 snap-center snap-always overflow-y-auto overscroll-y-contain"
+          inert={i !== index}
+          className={`no-scrollbar h-full w-full shrink-0 snap-center snap-always overflow-y-auto overscroll-y-contain ${i === index ? "pointer-events-auto" : "pointer-events-none"}`}
         >
           {child}
         </div>

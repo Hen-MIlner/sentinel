@@ -27,7 +27,6 @@ function Shell() {
   const { mode } = useMode();
   const [index, setIndex] = useState(0);
 
-  // Deep links: /#tasks opens the Tasks section. Only plain #name hashes are used.
   useEffect(() => {
     setIndex(indexFromHash());
     const onHash = () => setIndex(indexFromHash());
@@ -51,7 +50,7 @@ function Shell() {
   }
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-dvh min-h-dvh flex-col overflow-hidden">
       <TopBar index={index} />
       <main className="min-h-0 flex-1">
         <Pager index={index} onIndexChange={go}>
