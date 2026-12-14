@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Plus, SendHorizontal, X } from "lucide-react";
+import { Plus, SendHorizontal, Volume2, VolumeX, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type Role = "user" | "assistant";
@@ -21,8 +21,58 @@ export function ChatSheet({ open, onClose, initialPrompt = "" }: { open: boolean
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioUrlRef = useRef<string | null>(null);
+
+  const stopSpeech = useCallback(() => {
+    audioRef.current?.pause();
+    audioRef.current = null;
+    if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
+    audioUrlRef.current = null;
+    setSpeakingId(null);
+  }, []);
+
+  const speak = useCallback(async (message: Msg) => {
+    if (speakingId === message.id) {
+      stopSpeech();
+      return;
+    }
+    stopSpeech();
+    setError(null);
+    setSpeakingId(message.id);
+    try {
+      const response = await fetch("/api/ai/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: message.content }),
+      });
+      if (!response.ok) {
+        const data = (await response.json().catch(() => ({}))) as { error?: string };
+        throw new Error(data.error ?? "Fish Audio couldn't generate speech.");
+      }
+      const url = URL.createObjectURL(await response.blob());
+      audioUrlRef.current = url;
+      const audio = new Audio(url);
+      audioRef.current = audio;
+      audio.onended = stopSpeech;
+      audio.onerror = () => {
+        stopSpeech();
+        setError("Audio playback failed. Try again.");
+      };
+      await audio.play();
+    } catch (err) {
+      stopSpeech();
+      setError(err instanceof Error ? err.message : "Couldn't play the voice reply.");
+    }
+  }, [speakingId, stopSpeech]);
+
+  useEffect(() => () => {
+    audioRef.current?.pause();
+    if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
+  }, []);
 
   useEffect(() => {
     if (open && initialPrompt) setDraft(initialPrompt);
@@ -180,6 +230,17 @@ export function ChatSheet({ open, onClose, initialPrompt = "" }: { open: boolean
                   >
                     {m.content}
                   </div>
+                  {m.role === "assistant" ? (
+                    <button
+                      type="button"
+                      onClick={() => void speak(m)}
+                      aria-label={speakingId === m.id ? "Stop speaking" : "Listen to reply"}
+                      className="mt-1 flex h-8 items-center gap-1.5 rounded-panel px-2 text-xs text-muted active:bg-raised"
+                    >
+                      {speakingId === m.id ? <VolumeX size={14} /> : <Volume2 size={14} />}
+                      {speakingId === m.id ? "Stop" : "Listen"}
+                    </button>
+                  ) : null}
                   {m.actions && m.actions.length > 0 ? (
                     <ul className="mt-2 grid max-w-[88%] gap-1">
                       {m.actions.map((a, i) => (
