@@ -76,7 +76,7 @@ body {
 }
 
 body {
-  background-image: radial-gradient(ellipse at 50% -20%, rgba(58, 111, 154, 0.12), transparent 48%);
+  background-image: none;
 }
 
 button,
@@ -111,18 +111,17 @@ button {
 }
 
 .sentinel-dashboard {
-  animation: dashboard-enter 450ms ease both;
+  animation: none;
 }
 
 .sentinel-dashboard section:not(.sentinel-hero) {
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+  box-shadow: none;
 }
 
 .sentinel-hero {
-  min-height: 290px;
-  background:
-    linear-gradient(120deg, rgba(18, 39, 57, 0.97), rgba(13, 22, 34, 0.96) 55%, rgba(16, 27, 43, 0.98));
-  box-shadow: 0 22px 65px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  min-height: 250px;
+  background: var(--panel);
+  box-shadow: none;
 }
 
 .hero-orb {
@@ -130,7 +129,8 @@ button {
   z-index: -1;
   border-radius: 9999px;
   pointer-events: none;
-  filter: blur(2px);
+  filter: none;
+  display: none;
 }
 
 .hero-orb-one {
@@ -155,7 +155,7 @@ button {
 }
 
 @media (max-width: 640px) {
-  .sentinel-hero { min-height: 255px; }
+  .sentinel-hero { min-height: 230px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

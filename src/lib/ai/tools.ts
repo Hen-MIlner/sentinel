@@ -55,7 +55,7 @@ export const TOOL_SPECS: ToolSpec[] = [
     function: {
       name: "create_event",
       description:
-        "Add an event to the user's calendar. Use the user's local date (YYYY-MM-DD) and 24-hour times (HH:MM). For an all-day event set all_day true and omit times.",
+        "Create and save an event directly to SENTINEL's Calendar. Use the user's local date (YYYY-MM-DD) and 24-hour times (HH:MM). For a timed event, start_time is required; end_time is optional and must not be invented. For an all-day event set all_day true and omit times. Only call when the user clearly wants the event added.",
       parameters: {
         type: "object",
         properties: {

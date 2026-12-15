@@ -47,16 +47,13 @@ function ClockPanel({ big }: { big: boolean }) {
         <div>
           <div className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-cyan">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_12px_var(--cyan)]" />
-            Personal command centre
+            SENTINEL
           </div>
           <p className="text-base text-muted">{now ? greeting(now.getHours()) : "Welcome"}</p>
           <p className={`mt-3 font-mono font-light leading-none tracking-[-0.075em] text-fg tabular-nums ${big ? "text-[clamp(4.5rem,12vw,8.5rem)]" : "text-[clamp(3.5rem,9vw,6rem)]"}`}>
             {time}<span className="ml-2 align-top text-xl tracking-normal text-faint sm:text-2xl">{seconds}</span>
           </p>
           <p className="mt-4 text-sm text-muted sm:text-base">{date}</p>
-        </div>
-        <div className="rounded-2xl border border-white/10 bg-black/20 p-3 text-cyan backdrop-blur-sm">
-          <Command size={22} strokeWidth={1.6} />
         </div>
       </div>
       <div className="relative z-10 mt-8">
@@ -170,9 +167,6 @@ export function Dashboard() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">SENTINEL / OVERVIEW</p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">Command centre</h1>
         </div>
-        <div className="flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-2 text-xs text-muted">
-          <Sparkles size={14} className="text-cyan" /> Your day, in one place
-        </div>
       </div>
 
       {left.length > 0 || right.length > 0 ? (
@@ -183,22 +177,6 @@ export function Dashboard() {
       ) : (
         <p className="rounded-2xl border border-dashed border-line p-6 text-sm text-muted">No dashboard widgets selected. Choose some in Settings.</p>
       )}
-
-      <section>
-        <div className="mb-3 flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Navigation shortcuts</p>
-            <h2 className="mt-1 text-lg font-semibold text-fg">Your command modules</h2>
-          </div>
-          <Cpu size={18} className="text-faint" />
-        </div>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <QuickCard icon={ListTodo} label="Tasks" detail="Capture and organise what needs doing." accent="bg-blue/10 text-blue" />
-          <QuickCard icon={Target} label="Goals" detail="Keep longer-term progress in view." accent="bg-emerald-400/10 text-emerald-300" />
-          <QuickCard icon={CalendarDays} label="Calendar" detail="See dates, events and what is coming up." accent="bg-cyan/10 text-cyan" />
-          <QuickCard icon={Moon} label="Alarm centre" detail="Plan reminders and your daily routine." accent="bg-violet-400/10 text-violet-300" />
-        </div>
-      </section>
 
       <div className="flex items-center justify-between border-t border-line pt-4 text-[11px] text-faint">
         <span className="font-mono tracking-[0.14em]">SNTL / PERSONAL SYSTEM</span>
