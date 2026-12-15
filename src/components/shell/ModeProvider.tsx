@@ -82,6 +82,17 @@ export function ModeProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.dataset.mode = prefs.mode;
   }, [prefs.mode]);
 
+  useEffect(() => {
+    const onModeRequest = (event: Event) => {
+      const requested = (event as CustomEvent<{ mode?: string }>).detail?.mode;
+      if (requested && ["day", "focus", "night", "sleep", "custom"].includes(requested)) {
+        setPrefs((p) => ({ ...p, mode: requested as ModeId }));
+      }
+    };
+    window.addEventListener("sentinel:mode", onModeRequest);
+    return () => window.removeEventListener("sentinel:mode", onModeRequest);
+  }, []);
+
   const setMode = useCallback((mode: ModeId) => setPrefs((p) => ({ ...p, mode })), []);
   const toggleCustomWidget = useCallback((w: WidgetId) => {
     setPrefs((p) => ({

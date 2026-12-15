@@ -12,8 +12,23 @@ export type ToolContext = { supabase: SupabaseClient; tz: string };
 export type ToolOutcome = { result: unknown; action?: { tool: string; ok: boolean; summary: string } };
 
 const PRIORITIES = ["low", "medium", "high"] as const;
+const MODES = ["day", "focus", "night", "sleep", "custom"] as const;
 
 export const TOOL_SPECS: ToolSpec[] = [
+  {
+    type: "function",
+    function: {
+      name: "set_mode",
+      description: "Change SENTINEL's active operating mode immediately. Use this for commands like turn on sleep mode, focus mode, night mode, or return to day mode. This changes the actual dashboard mode.",
+      parameters: {
+        type: "object",
+        properties: {
+          mode: { type: "string", enum: [...MODES], description: "The mode to activate." },
+        },
+        required: ["mode"],
+      },
+    },
+  },
   {
     type: "function",
     function: {
@@ -124,6 +139,25 @@ export async function runTool(name: string, rawArgs: string, ctx: ToolContext): 
   const { supabase, tz } = ctx;
 
   switch (name) {
+    case "set_mode": {
+      const mode = typeof args.mode === "string" && MODES.includes(args.mode as (typeof MODES)[number])
+        ? (args.mode as (typeof MODES)[number])
+        : null;
+      if (!mode) return fail(name, "Choose a valid mode: day, focus, night, sleep or custom.");
+      const { error } = await supabase
+        .from("user_preferences")
+        .update({ mode })
+        .not("user_id", "is", null);
+      if (error) return fail(name, "The operating mode could not be changed.");
+      const labels: Record<(typeof MODES)[number], string> = {
+        day: "Day", focus: "Focus", night: "Night", sleep: "Sleep", custom: "Custom",
+      };
+      return {
+        result: { ok: true, mode },
+        action: { tool: name, ok: true, summary: `Switched to ${labels[mode]} mode` },
+      };
+    }
+
     case "create_task": {
       const title = str(args.title, 300);
       if (!title) return fail(name, "A task needs a title (up to 300 characters).");

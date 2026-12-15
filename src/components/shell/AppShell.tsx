@@ -44,6 +44,7 @@ function Shell() {
     return (
       <>
         <SleepScreen />
+        <AssistantLauncher />
         <AlarmRinger />
       </>
     );

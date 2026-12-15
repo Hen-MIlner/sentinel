@@ -157,6 +157,12 @@ export function ChatSheet({ open, onClose, initialPrompt = "" }: { open: boolean
             /* ignore */
           }
         }
+        for (const action of data.actions ?? []) {
+          if (action.ok && action.tool === "set_mode") {
+            const mode = action.summary.match(/^Switched to (Day|Focus|Night|Sleep|Custom) mode$/i)?.[1]?.toLowerCase();
+            if (mode) window.dispatchEvent(new CustomEvent("sentinel:mode", { detail: { mode } }));
+          }
+        }
         setMessages((m) => [
           ...m,
           { id: `a-${Date.now()}`, role: "assistant", content: data.reply!, at: new Date().toISOString(), actions: data.actions },
